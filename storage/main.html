@@ -653,7 +653,6 @@
             z-index: 1;
         }
 
-        .panel:not(.browsing) #homeBtnWrap,
         .panel:not(.browsing) #bookmarkBtn,
         .panel:not(.browsing) #fsBtn {
             display: none;
@@ -4135,6 +4134,7 @@
         .games-screen,
         .movies-screen,
         .effects-screen,
+        .cheats-screen,
         .ai-screen {
             transform: none;
             transform-origin: 0 0;
@@ -4145,10 +4145,12 @@
         .games-screen.open,
         .movies-screen.open,
         .effects-screen.open,
+        .cheats-screen.open,
         .ai-screen.open,
         .games-screen.opm-genie,
         .movies-screen.opm-genie,
         .effects-screen.opm-genie,
+        .cheats-screen.opm-genie,
         .ai-screen.opm-genie {
             visibility: visible;
         }
@@ -4156,6 +4158,7 @@
         .games-screen::after,
         .movies-screen::after,
         .effects-screen::after,
+        .cheats-screen::after,
         .ai-screen::after,
         .settings-inner::after {
             content: '';
@@ -4283,16 +4286,6 @@
         <div class="panel-bar-wrap">
         <div class="panel-bar">
             <div class="nav-btn-group">
-                <div class="home-btn-wrap" id="homeBtnWrap">
-                    <button class="nb home-btn" id="homeBtn" onclick="handleHome()" title="Home">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" />
-                            <path d="M9 21V12h6v9" />
-                        </svg>
-                    </button>
-                    <span class="home-confirm-hint">close game?</span>
-                    <div class="home-countdown"></div>
-                </div>
                 <div class="home-btn-wrap" id="backBtnWrap">
                     <button class="nb" id="backBtn" onclick="goBack()" title="Back"><svg viewBox="0 0 24 24">
                             <path d="m12 19-7-7 7-7" />
@@ -4781,6 +4774,229 @@
         </div>
     </div>
 
+    <div class="cheats-screen" id="cheatsScreen">
+        <div class="screen-header">
+            <div class="screen-header-left" onclick="closeCheats()" style="cursor:default">
+                <span class="screen-header-title" role="img"><svg class="hdr-logo" aria-hidden="true" focusable="false" viewBox="5.6 -601.4 2205.1 829.8" xmlns="http://www.w3.org/2000/svg"><use href="#opium-plain-art"/></svg></span>
+                <span class="screen-header-sub">cheats</span>
+            </div>
+            <div class="ch-status" id="chStatus" data-s="off">
+                <i class="ch-dot"></i>
+                <span class="ch-status-text" id="chStatusText">Offline</span>
+                <button class="ch-status-act" id="chStatusAct" type="button" hidden>Retry</button>
+            </div>
+            <button class="screen-minimize-btn" onclick="closeCheats()">
+                <svg viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+            </button>
+        </div>
+        <div class="ch-shell">
+            <nav class="ch-rail" id="chRail">
+                <div class="ch-rail-h">Sections</div>
+                <button class="ch-nav on" type="button" id="chNavBot">
+                    <span class="ch-nav-ic"><svg viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span>
+                    <span class="ch-nav-name">Botting</span>
+                    <i class="ch-nav-live" id="chNavLive" hidden></i>
+                </button>
+                <button class="ch-nav locked" type="button" id="chNavLocked" aria-disabled="true">
+                    <span class="ch-nav-ic"><svg viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                    <span class="ch-nav-name">Locked</span>
+                    <span class="ch-nav-tag">Soon</span>
+                </button>
+                <p class="ch-rail-note">More tools are on the way. They unlock here when they are ready.</p>
+            </nav>
+            <div class="ch-scroll" id="chScroll">
+                <div class="ch-wrap">
+                    <section class="ch-view ch-pick" id="chPick">
+                        <div class="ch-intro">
+                            <h2 class="ch-title">Botting</h2>
+                            <p class="ch-lead">Send bots into a live game and answer for all of them at once.</p>
+                        </div>
+                        <div class="ch-tiles" id="chTiles" role="radiogroup">
+                            <button class="ch-tile on" type="button" role="radio" aria-checked="true" data-g="kahoot">
+                                <span class="ch-tile-top">
+                                    <span class="ch-tile-ic"><svg viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg></span>
+                                    <i class="ch-tile-radio"></i>
+                                </span>
+                                <span class="ch-tile-name">Kahoot</span>
+                                <span class="ch-tile-desc">Answer by number. Kahoot never shares the answer key.</span>
+                                <span class="ch-chip ch-tile-cap">Bots</span>
+                            </button>
+                            <button class="ch-tile" type="button" role="radio" aria-checked="false" data-g="blooket">
+                                <span class="ch-tile-top">
+                                    <span class="ch-tile-ic"><svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+                                    <i class="ch-tile-radio"></i>
+                                </span>
+                                <span class="ch-tile-name">Blooket</span>
+                                <span class="ch-tile-desc">Answer by text. Learns a key from earlier games.</span>
+                                <span class="ch-chip ch-tile-cap">Bots</span>
+                            </button>
+                        </div>
+                        <form class="ch-card ch-form" id="chForm" autocomplete="off" novalidate>
+                            <div class="ch-row">
+                                <label class="ch-field">
+                                    <span class="ch-label">Game PIN</span>
+                                    <input class="ch-input ch-pin" id="chPin" type="text" inputmode="numeric" maxlength="10" placeholder="123456" autocomplete="off" spellcheck="false" />
+                                </label>
+                                <div class="ch-field">
+                                    <label class="ch-label" for="chPrefix">Bot name</label>
+                                    <div class="ch-group">
+                                        <input class="ch-input" id="chPrefix" type="text" maxlength="12" placeholder="bot" autocomplete="off" spellcheck="false" />
+                                        <button class="ch-icon-btn" id="chShuffle" type="button" aria-label="Random name">
+                                            <svg viewBox="0 0 24 24"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ch-field">
+                                <div class="ch-label-row"><span class="ch-label">Bots</span><b class="ch-num" id="chAmtNum">10</b></div>
+                                <div class="ch-range">
+                                    <span>1</span>
+                                    <input class="volume-slider" id="chAmount" type="range" min="1" max="10" step="1" value="10" />
+                                    <span id="chAmtMax">10</span>
+                                </div>
+                                <div class="ch-quick" id="chQuick">
+                                    <button type="button" data-n="5">5</button>
+                                    <button type="button" data-n="10">10</button>
+                                    <button type="button" data-n="25">25</button>
+                                    <button type="button" data-n="max">Max</button>
+                                </div>
+                            </div>
+                            <p class="ch-msg" id="chMsg" hidden></p>
+                            <div class="ch-foot">
+                                <button class="ch-btn primary" id="chJoin" type="submit" disabled><span id="chJoinText">Connecting…</span></button>
+                                <button class="ch-btn" id="chCancel" type="button" hidden>Cancel</button>
+                            </div>
+                            <div class="ch-join-bar" id="chJoinBar" hidden><i></i></div>
+                        </form>
+                    </section>
+                    <section class="ch-view ch-fleet" id="chFleet" hidden>
+                        <div class="ch-card ch-head">
+                            <span class="ch-tile-ic" id="chFleetIc"></span>
+                            <div class="ch-head-main">
+                                <div class="ch-head-top">
+                                    <span class="ch-head-name" id="chFleetName"></span>
+                                    <span class="ch-chip live"><i></i>Live</span>
+                                    <span class="ch-chip acc" id="chFleetMode" hidden></span>
+                                </div>
+                                <div class="ch-head-sub">
+                                    <span>PIN <b id="chFleetPin"></b></span>
+                                    <button class="ch-copy" id="chCopy" type="button" aria-label="Copy PIN">
+                                        <svg class="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                        <svg class="i-done" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </button>
+                                    <span class="ch-dotsep"></span>
+                                    <span id="chFleetPrefix"></span>
+                                    <span class="ch-dotsep"></span>
+                                    <span class="ch-clock" id="chFleetTime">00:00</span>
+                                </div>
+                            </div>
+                            <div class="ch-alive">
+                                <div class="ch-alive-row"><b id="chAlive">0</b><span id="chAliveOf"></span></div>
+                                <div class="ch-alive-bar" id="chAliveBar"><i></i></div>
+                            </div>
+                            <button class="ch-btn danger" id="chStop" type="button"><span id="chStopText">Stop</span></button>
+                        </div>
+                        <div class="ch-cols">
+                            <div class="ch-main">
+                                <p class="ch-msg" id="chNotice" hidden></p>
+                                <div class="ch-card ch-modecard">
+                                    <div class="ch-seg" id="chMode" role="radiogroup">
+                                        <button type="button" role="radio" aria-checked="true" class="on" data-m="off">Manual</button>
+                                        <button type="button" role="radio" aria-checked="false" data-m="random">Random</button>
+                                        <button type="button" role="radio" aria-checked="false" data-m="correct">Correct</button>
+                                    </div>
+                                    <p class="ch-modehint" id="chModeHint"></p>
+                                </div>
+                                <div class="ch-card ch-q">
+                                    <div class="ch-q-empty" id="chQEmpty">Waiting for a question…</div>
+                                    <div class="ch-q-body" id="chQBody" hidden>
+                                        <div class="ch-q-head">
+                                            <span class="ch-q-n" id="chQN"></span>
+                                            <span class="ch-chip" id="chQPhase" hidden></span>
+                                            <span class="ch-q-time" id="chQTime"></span>
+                                        </div>
+                                        <div class="ch-q-bar" id="chQBar" hidden><i></i></div>
+                                        <p class="ch-q-text" id="chQText" hidden></p>
+                                        <div class="ch-choices" id="chChoices"></div>
+                                        <p class="ch-q-hint" id="chQHint" hidden></p>
+                                        <div class="ch-q-key" id="chQKey" hidden></div>
+                                        <div class="ch-q-res" id="chQRes" hidden></div>
+                                    </div>
+                                </div>
+                                <div class="ch-card" id="chActs" hidden>
+                                    <div class="ch-card-h">Actions</div>
+                                    <p class="ch-acts-note" id="chActsNote" hidden></p>
+                                <div class="ch-acts-row" id="chActsRow"></div>
+                                    <form class="ch-actval" id="chActVal" autocomplete="off" hidden>
+                                        <input class="ch-input" id="chActInput" type="text" autocomplete="off" spellcheck="false" />
+                                        <button class="ch-btn primary" type="submit">Send</button>
+                                    </form>
+                                </div>
+                            </div>
+                            <aside class="ch-side">
+                                <div class="ch-card ch-stats" id="chStats"></div>
+                                <div class="ch-card" id="chHistCard" hidden>
+                                    <div class="ch-card-h">Recent questions<span id="chAcc"></span></div>
+                                    <div class="ch-hist" id="chHist"></div>
+                                </div>
+                                <div class="ch-card">
+                                    <div class="ch-card-h">Bots<span id="chRosterCount"></span></div>
+                                    <div class="ch-roster" id="chRoster"></div>
+                                </div>
+                                <div class="ch-card ch-be" id="chBot" hidden>
+                                    <div class="ch-be-head">
+                                        <i class="ch-bdot"></i>
+                                        <b id="chBotName"></b>
+                                        <span class="ch-chip" id="chBotStage"></span>
+                                        <button class="ch-bx ch-be-x" id="chBotClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                                    </div>
+                                    <p class="ch-be-note" id="chBotLoad" hidden></p>
+                                    <div class="ch-be-stats" id="chBotStats" hidden></div>
+                                    <p class="ch-be-msg" id="chBotMsg" hidden></p>
+                                    <form class="ch-be-sec" id="chBotAvatar" autocomplete="off" hidden>
+                                        <label class="ch-be-lab" for="chBotBlook">Avatar</label>
+                                        <div class="ch-be-row">
+                                            <input class="ch-input" id="chBotBlook" type="text" list="chBlooks" maxlength="40" autocomplete="off" spellcheck="false" />
+                                            <button class="ch-btn primary" id="chBotBlookGo" type="submit">Change</button>
+                                        </div>
+                                        <datalist id="chBlooks"><option value="Chick"></option><option value="Kitten"></option><option value="Baby Penguin"></option></datalist>
+                                    </form>
+                                    <div class="ch-be-sec" id="chBotScoreBox" hidden>
+                                        <label class="ch-be-lab" for="chBotScore">Score</label>
+                                        <form class="ch-be-row" id="chBotScoreForm" autocomplete="off" novalidate>
+                                            <input class="ch-input" id="chBotScore" type="number" min="0" max="999999" step="1" inputmode="numeric" placeholder="0 to 999999" />
+                                            <button class="ch-btn primary" id="chBotScoreGo" type="submit">Set</button>
+                                        </form>
+                                        <p class="ch-be-note" id="chBotScoreNote"></p>
+                                        <button class="ch-mini ch-be-up" id="chBotUpgrade" type="button" hidden>Upgrade</button>
+                                    </div>
+                                    <div class="ch-be-sec" id="chBotOpsBox" hidden>
+                                        <span class="ch-be-lab">Run on this bot</span>
+                                        <div class="ch-acts-row" id="chBotOps"></div>
+                                        <form class="ch-be-row" id="chBotValBox" autocomplete="off" hidden>
+                                            <input class="ch-input" id="chBotVal" type="text" autocomplete="off" spellcheck="false" />
+                                            <button class="ch-btn primary" type="submit">Send</button>
+                                        </form>
+                                    </div>
+                                    <div class="ch-be-sec" id="chBotAnsBox" hidden>
+                                        <span class="ch-be-lab">Answer for this bot only</span>
+                                        <div class="ch-be-ans" id="chBotAns"></div>
+                                    </div>
+                                    <div class="ch-be-foot"><button class="ch-link" id="chBotRefresh" type="button">Refresh numbers</button></div>
+                                </div>
+                                <div class="ch-card">
+                                    <div class="ch-card-h">Activity<button class="ch-link" id="chStateBtn" type="button" hidden>Copy room state</button></div>
+                                    <div class="ch-feed" id="chFeed"></div>
+                                </div>
+                            </aside>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+        <div class="ch-toast" id="chToast" hidden></div>
+    </div>
+
     <div class="movies-screen" id="moviesScreen">
         <div class="screen-header">
             <div class="screen-header-left" onclick="closeMovies()" style="cursor:default">
@@ -4976,6 +5192,12 @@
                 </svg>
                 Games
             </button>
+            <button class="nav-item" id="navCheats" onclick="openCheats()">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+                </svg>
+                Cheats
+            </button>
             <button class="nav-item" id="navMovies" onclick="openMovies()">
                 <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                     <rect width="18" height="18" x="3" y="3" rx="2" />
@@ -5023,6 +5245,7 @@
 .games-screen:not(.open):not(.opm-genie),
 .movies-screen:not(.open):not(.opm-genie),
 .effects-screen:not(.open):not(.opm-genie),
+.cheats-screen:not(.open):not(.opm-genie),
 .ai-screen:not(.open):not(.opm-genie) { visibility: hidden; }
 
 .panel:not(.open) { visibility: hidden; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.35s; }
@@ -5717,6 +5940,7 @@ button, input, select, textarea, .shortcut, .game-card, .effect-btn, .sidebar-it
 .mv-pill:hover { background: var(--fill-2, rgba(255, 255, 255, 0.065)); border-color: var(--accent-dim); }
 .mv-pill:active { transform: scale(0.96); }
 .mv-pill.ghost { background: none; }
+.mv-pill:disabled { opacity: 0.55; cursor: default; transform: none; }
 
 .mv-modal { position: fixed; inset: 0; z-index: 250; display: flex; align-items: center; justify-content: center; padding: clamp(10px, 3vw, 28px); background: rgba(4, 4, 10, 0.66); opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s linear 0.25s; }
 .mv-modal.open { opacity: 1; visibility: visible; transition: opacity 0.25s ease, visibility 0s; }
@@ -5957,6 +6181,760 @@ button, input, select, textarea, .shortcut, .game-card, .effect-btn, .sidebar-it
     .nav-buttons { flex-shrink: 0; }
 }
 </style>
+<style id="ui-cheats">
+.cheats-screen {
+    --ch-tint: rgba(139, 124, 246, 0.13);
+    --ch-tint-2: rgba(139, 124, 246, 0.24);
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    background: #09090f;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+    .cheats-screen {
+        --ch-tint: color-mix(in srgb, var(--accent) 14%, transparent);
+        --ch-tint-2: color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+}
+
+.cheats-screen [hidden] { display: none !important; }
+.cheats-screen .screen-header { padding-right: max(0px, calc(clamp(20px, 4vw, 40px) - 16px)); }
+.cheats-screen .screen-header-left,
+.cheats-screen .screen-header-left * { cursor: default; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+
+@media (max-width: 600px) {
+    .cheats-screen .screen-header-title { font-size: 18px; }
+    .cheats-screen .screen-header-sub { font-size: 8px; }
+    .cheats-screen .screen-header { gap: 8px; padding: 8px 10px; }
+}
+
+.ch-status {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line-1, rgba(255, 255, 255, 0.07));
+    background: var(--fill-1, rgba(255, 255, 255, 0.035));
+    color: var(--text-2, rgba(255, 255, 255, 0.58));
+    font-size: 12px;
+    line-height: 1;
+    transition: color 0.25s, border-color 0.25s;
+}
+
+.ch-status-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #6c6c7c; transition: background 0.25s; }
+.ch-status[data-s="on"] { color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-status[data-s="on"] .ch-dot { background: #4ade80; }
+.ch-status[data-s="wait"] .ch-dot,
+.ch-status[data-s="retry"] .ch-dot { background: var(--accent-bright, #a78bfa); animation: uBreathe 1.4s ease-in-out infinite; }
+.ch-status[data-s="taken"] .ch-dot { background: #f5a524; }
+
+.ch-status-act {
+    flex: none;
+    margin: -4px -7px -4px 2px;
+    padding: 5px 11px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ch-tint);
+    color: var(--accent-bright, #a78bfa);
+    font: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s var(--ease-out);
+}
+
+.ch-status-act:hover { background: var(--ch-tint-2); }
+.ch-status-act:active { transform: scale(0.95); }
+
+.ch-shell { flex: 1; min-height: 0; display: grid; grid-template-columns: 236px minmax(0, 1fr); }
+
+.ch-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 0;
+    padding: 20px 14px;
+    border-right: 1px solid var(--line-1, rgba(255, 255, 255, 0.07));
+    overflow-y: auto;
+}
+
+.ch-rail-h { padding: 0 12px 8px; font-size: 11.5px; letter-spacing: 0.04em; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+
+.ch-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px 9px 9px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    background: none;
+    color: var(--text-2, rgba(255, 255, 255, 0.58));
+    font: inherit;
+    font-size: 13.5px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.ch-nav:hover:not(.locked):not(.on) { background: var(--fill-1, rgba(255, 255, 255, 0.035)); color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-nav.on { background: var(--ch-tint); color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+
+.ch-nav-ic {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.06);
+    transition: background 0.2s, color 0.2s;
+}
+
+.ch-nav.on .ch-nav-ic { background: var(--ch-tint-2); color: var(--accent-bright, #a78bfa); }
+.ch-nav-ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ch-nav-name { flex: 1; min-width: 0; }
+.ch-nav-live { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; animation: uBreathe 1.6s ease-in-out infinite; }
+.ch-nav-tag { flex: none; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); color: var(--text-3, rgba(255, 255, 255, 0.38)); font-size: 11px; line-height: 1.2; }
+
+.ch-nav.locked {
+    margin-top: 2px;
+    border: 1px dashed var(--line-2, rgba(255, 255, 255, 0.13));
+    color: var(--text-3, rgba(255, 255, 255, 0.38));
+    cursor: not-allowed;
+}
+
+.ch-nav.locked .ch-nav-ic { background: transparent; }
+.ch-nav.locked:hover { border-color: var(--accent-dim, #6d5cd6); color: var(--text-2, rgba(255, 255, 255, 0.58)); }
+.ch-nav.nope { animation: chNope 0.42s ease; }
+
+@keyframes chNope {
+    20%, 60% { transform: translateX(-4px); }
+    40%, 80% { transform: translateX(4px); }
+}
+
+.ch-rail-note {
+    margin: auto 0 0;
+    padding: 12px 13px;
+    border-radius: 11px;
+    border: 1px solid var(--line-1, rgba(255, 255, 255, 0.07));
+    background: var(--fill-1, rgba(255, 255, 255, 0.035));
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text-3, rgba(255, 255, 255, 0.38));
+}
+
+@media (max-width: 760px) {
+    .ch-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .ch-rail { flex-direction: row; align-items: center; gap: 6px; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--line-1, rgba(255, 255, 255, 0.07)); overflow: auto hidden; }
+    .ch-rail-h,
+    .ch-rail-note { display: none; }
+    .ch-nav { width: auto; flex: none; }
+    .ch-nav.locked { margin-top: 0; }
+}
+
+.ch-scroll {
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.ch-scroll::-webkit-scrollbar { width: 3px; }
+.ch-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 2px; }
+
+.ch-wrap {
+    --pad: clamp(16px, 3.4vw, 36px);
+    box-sizing: border-box;
+    width: min(1000px, 100%);
+    margin: 0 auto;
+    padding: clamp(20px, 3.6vw, 40px) var(--pad) clamp(28px, 5vw, 56px);
+}
+
+.ch-view { display: flex; flex-direction: column; gap: clamp(12px, 1.8vw, 18px); animation: uRise 0.5s var(--ease-out) backwards; }
+.ch-pick { width: min(580px, 100%); margin: 0 auto; }
+.ch-intro { padding: 0 2px 4px; }
+.ch-title { margin: 0; font-size: clamp(22px, 3.2vw, 28px); font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-lead { margin: 8px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--text-2, rgba(255, 255, 255, 0.58)); }
+
+.ch-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+.ch-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid var(--line-1, rgba(255, 255, 255, 0.07));
+    background: var(--fill-1, rgba(255, 255, 255, 0.035));
+    color: var(--text-2, rgba(255, 255, 255, 0.58));
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.25s var(--ease-out);
+}
+
+.ch-tile:hover:not(:disabled):not(.on) { background: var(--fill-2, rgba(255, 255, 255, 0.065)); border-color: var(--line-2, rgba(255, 255, 255, 0.13)); }
+.ch-tile:active:not(:disabled) { transform: scale(0.98); }
+.ch-tile:disabled { cursor: default; opacity: 0.55; }
+.ch-tile.on { border-color: var(--accent-dim, #6d5cd6); background: var(--ch-tint); color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-tile-top { display: flex; width: 100%; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+
+.ch-tile-ic {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-2, rgba(255, 255, 255, 0.58));
+    transition: background 0.2s, color 0.2s;
+}
+
+.ch-tile.on .ch-tile-ic { background: var(--ch-tint-2); color: var(--accent-bright, #a78bfa); }
+.ch-tile-ic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ch-tile-name { font-size: 15px; font-weight: 500; color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-tile-desc { font-size: 12.5px; line-height: 1.5; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+.ch-tile-cap { margin-top: 6px; }
+
+.ch-tile-radio {
+    flex: none;
+    box-sizing: border-box;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-2, rgba(255, 255, 255, 0.13));
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.ch-tile.on .ch-tile-radio { border-color: var(--accent, #8b7cf6); background: radial-gradient(circle, var(--accent, #8b7cf6) 0 38%, transparent 44%); }
+
+.ch-card {
+    box-sizing: border-box;
+    padding: clamp(14px, 2.2vw, 20px);
+    border-radius: 14px;
+    border: 1px solid var(--line-1, rgba(255, 255, 255, 0.07));
+    background: var(--fill-1, rgba(255, 255, 255, 0.035));
+}
+
+.ch-form { display: flex; flex-direction: column; gap: 18px; }
+.ch-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px; }
+.ch-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ch-label { font-size: 12px; letter-spacing: 0.02em; color: var(--text-2, rgba(255, 255, 255, 0.58)); }
+.ch-label-row { display: flex; align-items: baseline; justify-content: space-between; }
+.ch-num { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-group { display: flex; gap: 8px; min-width: 0; }
+.ch-group .ch-input { flex: 1; min-width: 0; }
+
+.ch-input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line-1, rgba(255, 255, 255, 0.07));
+    background: rgba(0, 0, 0, 0.24);
+    color: var(--text-1, rgba(255, 255, 255, 0.9));
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.ch-input:hover:not(:disabled) { border-color: var(--line-2, rgba(255, 255, 255, 0.13)); }
+.ch-input:focus { border-color: var(--accent-dim, #6d5cd6); background: rgba(0, 0, 0, 0.34); }
+.ch-input:disabled { opacity: 0.5; }
+.ch-input::placeholder { color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+.ch-pin { font-size: 17px; letter-spacing: 0.16em; font-variant-numeric: tabular-nums; }
+.ch-pin::placeholder { letter-spacing: 0.16em; }
+
+.ch-icon-btn {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--line-1, rgba(255, 255, 255, 0.07));
+    background: rgba(0, 0, 0, 0.24);
+    color: var(--text-2, rgba(255, 255, 255, 0.58));
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease-out);
+}
+
+.ch-icon-btn:hover:not(:disabled) { color: var(--accent-bright, #a78bfa); border-color: var(--accent-dim, #6d5cd6); background: var(--ch-tint); }
+.ch-icon-btn:active:not(:disabled) { transform: scale(0.94) rotate(-8deg); }
+.ch-icon-btn:disabled { opacity: 0.5; cursor: default; }
+.ch-icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.ch-range { display: flex; align-items: center; gap: 12px; font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+.ch-range .volume-slider:disabled { opacity: 0.5; cursor: default; }
+
+.ch-quick { display: flex; gap: 6px; }
+
+.ch-quick button {
+    padding: 5px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line-1, rgba(255, 255, 255, 0.07));
+    background: transparent;
+    color: var(--text-2, rgba(255, 255, 255, 0.58));
+    font: inherit;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease-out);
+}
+
+.ch-quick button:hover:not(:disabled):not(.on) { color: #fff; border-color: var(--line-2, rgba(255, 255, 255, 0.13)); }
+.ch-quick button:active:not(:disabled) { transform: scale(0.95); }
+.ch-quick button.on { color: var(--accent-bright, #a78bfa); border-color: var(--accent-dim, #6d5cd6); background: var(--ch-tint); }
+.ch-quick button:disabled { opacity: 0.5; cursor: default; }
+
+.ch-msg {
+    margin: 0;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line-1, rgba(255, 255, 255, 0.07));
+    background: var(--fill-1, rgba(255, 255, 255, 0.035));
+    color: var(--text-2, rgba(255, 255, 255, 0.58));
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.ch-msg.err { color: #ff9d9d; border-color: rgba(255, 92, 92, 0.28); background: rgba(255, 92, 92, 0.07); }
+
+.ch-foot { display: flex; gap: 10px; }
+.ch-foot .ch-btn.primary { flex: 1; }
+.ch-join-bar { margin-top: -8px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.ch-join-bar i { display: block; width: 0; height: 100%; border-radius: 2px; background: var(--accent, #8b7cf6); transition: width 0.3s var(--ease-out); }
+
+.ch-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--line-2, rgba(255, 255, 255, 0.13));
+    background: transparent;
+    color: var(--text-1, rgba(255, 255, 255, 0.9));
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s, transform 0.2s var(--ease-out);
+}
+
+.ch-btn:hover:not(:disabled) { background: var(--fill-2, rgba(255, 255, 255, 0.065)); }
+.ch-btn:active:not(:disabled) { transform: scale(0.97); }
+.ch-btn:disabled { opacity: 0.5; cursor: default; }
+.ch-btn.primary { border-color: transparent; background: var(--accent, #8b7cf6); color: #fff; }
+.ch-btn.primary:hover:not(:disabled) { background: var(--accent-bright, #a78bfa); }
+.ch-btn.danger { border-color: rgba(255, 92, 92, 0.3); color: #ff7b7b; }
+.ch-btn.danger:hover:not(:disabled) { background: rgba(255, 92, 92, 0.12); }
+.ch-btn.danger.armed { border-color: rgba(255, 92, 92, 0.6); background: rgba(255, 92, 92, 0.18); color: #ffa3a3; }
+
+.ch-btn.busy::before {
+    content: '';
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    animation: ptabSpin 0.8s linear infinite;
+}
+
+.ch-btn.busy:disabled { opacity: 0.85; }
+
+.ch-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.ch-head .ch-tile-ic { background: var(--ch-tint-2); color: var(--accent-bright, #a78bfa); }
+.ch-head-main { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ch-head-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ch-head-name { font-size: 16px; font-weight: 500; color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-head-sub { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 12.5px; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+.ch-head-sub b { font-weight: 500; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-dotsep { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+.ch-clock { font-variant-numeric: tabular-nums; }
+
+.ch-copy {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-left: -3px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: var(--text-3, rgba(255, 255, 255, 0.38));
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.2s var(--ease-out);
+}
+
+.ch-copy:hover { background: var(--fill-2, rgba(255, 255, 255, 0.065)); color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-copy:active { transform: scale(0.9); }
+.ch-copy svg { grid-area: 1 / 1; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ch-copy .i-done { display: none; }
+.ch-copy.done { color: #4ade80; }
+.ch-copy.done .i-copy { display: none; }
+.ch-copy.done .i-done { display: block; }
+
+.ch-alive { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 100px; }
+.ch-alive-row { display: flex; align-items: baseline; gap: 6px; font-size: 12px; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+.ch-alive-row b { font-size: 22px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-alive-bar { width: 100%; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.ch-alive-bar i { display: block; height: 100%; width: 0; border-radius: 2px; background: #4ade80; transition: width 0.4s var(--ease-out); }
+
+.ch-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line-1, rgba(255, 255, 255, 0.07));
+    background: var(--fill-1, rgba(255, 255, 255, 0.035));
+    color: var(--text-2, rgba(255, 255, 255, 0.58));
+    font-size: 11.5px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.ch-chip.acc { border-color: var(--ch-tint-2); background: var(--ch-tint); color: var(--accent-bright, #a78bfa); }
+.ch-chip.live { border-color: rgba(74, 222, 128, 0.28); background: rgba(74, 222, 128, 0.08); color: #4ade80; }
+.ch-chip.live i { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: uBreathe 1.6s ease-in-out infinite; }
+
+.ch-cols { display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 30vw, 330px); gap: clamp(12px, 1.8vw, 18px); align-items: start; }
+.ch-main,
+.ch-side { display: flex; flex-direction: column; gap: clamp(12px, 1.8vw, 18px); min-width: 0; }
+
+@media (max-width: 900px) {
+    .ch-cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+    .ch-row { grid-template-columns: minmax(0, 1fr); }
+    .ch-tile { padding: 13px; }
+    .ch-tile-desc { font-size: 12px; }
+    .ch-status { padding: 7px 11px; }
+    .ch-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+    .ch-head-main { flex: none; }
+    .ch-alive { align-items: flex-end; min-width: 0; gap: 5px; }
+    .ch-alive-row { white-space: nowrap; }
+    .ch-head > .ch-btn { grid-column: 1 / -1; }
+}
+
+.ch-modecard { display: flex; flex-direction: column; gap: 12px; }
+
+.ch-seg {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    padding: 3px;
+    border-radius: 11px;
+    border: 1px solid var(--line-1, rgba(255, 255, 255, 0.07));
+    background: rgba(0, 0, 0, 0.26);
+}
+
+.ch-seg button {
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--text-2, rgba(255, 255, 255, 0.58));
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.2s var(--ease-out);
+}
+
+.ch-seg button:hover:not(:disabled):not(.on) { color: #fff; }
+.ch-seg button:active:not(:disabled) { transform: scale(0.97); }
+.ch-seg button.on { background: var(--fill-3, rgba(255, 255, 255, 0.1)); color: #fff; }
+.ch-seg button:disabled { opacity: 0.35; cursor: default; }
+.ch-modehint { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+
+.ch-q { min-height: 190px; }
+.ch-q-body { display: flex; flex-direction: column; gap: 14px; animation: uFade 0.3s ease backwards; }
+.ch-q-head { display: flex; align-items: center; gap: 10px; min-height: 22px; }
+.ch-q-n { font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+.ch-q-time { margin-left: auto; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--text-2, rgba(255, 255, 255, 0.58)); }
+.ch-q-bar { height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.ch-q-bar i { display: block; height: 100%; border-radius: 2px; background: var(--accent, #8b7cf6); transform-origin: 0 50%; }
+
+@keyframes chDrain { to { transform: scaleX(0); } }
+
+.ch-q-text { margin: 0; font-size: clamp(16px, 2.2vw, 19px); font-weight: 500; line-height: 1.45; color: var(--text-1, rgba(255, 255, 255, 0.9)); overflow-wrap: anywhere; }
+.ch-q-empty { display: grid; place-items: center; min-height: 150px; font-size: 13px; color: var(--text-3, rgba(255, 255, 255, 0.38)); animation: uBreathe 1.8s ease-in-out infinite; }
+.ch-q-hint { margin: -4px 0 0; font-size: 11.5px; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+
+.ch-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ch-choices.num { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+
+@media (max-width: 560px) {
+    .ch-choices { grid-template-columns: minmax(0, 1fr); }
+    .ch-choices.num { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.ch-choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line-1, rgba(255, 255, 255, 0.07));
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-1, rgba(255, 255, 255, 0.9));
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s var(--ease-out);
+}
+
+.ch-choice i {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-2, rgba(255, 255, 255, 0.58));
+    font-size: 12px;
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+    transition: background 0.2s, color 0.2s;
+}
+
+.ch-choice span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ch-choices.num .ch-choice { justify-content: center; height: 80px; font-size: 26px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ch-choice:hover:not(:disabled) { background: var(--fill-2, rgba(255, 255, 255, 0.065)); border-color: var(--line-2, rgba(255, 255, 255, 0.13)); }
+.ch-choice:active:not(:disabled) { transform: scale(0.98); }
+.ch-choice:disabled { cursor: default; opacity: 0.4; }
+.ch-choice.key { border-color: rgba(74, 222, 128, 0.5); background: rgba(74, 222, 128, 0.07); }
+.ch-choice.key i { background: rgba(74, 222, 128, 0.2); color: #4ade80; }
+.ch-choice.key:disabled { opacity: 0.8; }
+.ch-choices.view .ch-choice:disabled { opacity: 0.6; }
+.ch-choices.view .ch-choice.key:disabled { opacity: 1; }
+.ch-choice.pick,
+.ch-choice.pick:disabled { opacity: 1; border-color: var(--accent, #8b7cf6); background: var(--ch-tint); }
+.ch-choice.pick i { background: var(--accent, #8b7cf6); color: #fff; }
+.ch-choices.num .ch-choice { position: relative; }
+.ch-ord { position: absolute; top: 8px; right: 8px; min-width: 22px; padding: 1px 6px; border-radius: 999px; background: var(--accent, #8b7cf6); color: #fff; font-size: 11px; font-style: normal; font-weight: 500; line-height: 1.5; text-align: center; }
+
+.ch-tag {
+    flex: none;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(74, 222, 128, 0.12);
+    color: #4ade80;
+    font-size: 11px;
+    font-style: normal;
+}
+
+.ch-q-key { font-size: 13px; line-height: 1.5; color: var(--text-2, rgba(255, 255, 255, 0.58)); }
+.ch-q-key b { font-weight: 500; color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-q-key small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+
+.ch-q-res {
+    padding-top: 12px;
+    border-top: 1px solid var(--line-1, rgba(255, 255, 255, 0.07));
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-2, rgba(255, 255, 255, 0.58));
+}
+
+.ch-q-res b { font-weight: 500; color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-q-res small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+.ch-q-res .good { color: #4ade80; }
+.ch-q-res .bad { color: #f87171; }
+
+.ch-typed,
+.ch-send,
+.ch-choices > .ch-q-hint { grid-column: 1 / -1; }
+.ch-typed { display: flex; gap: 8px; }
+.ch-typed .ch-input { flex: 1; min-width: 0; }
+.ch-choices > .ch-q-hint { margin: 0; }
+
+.ch-card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-size: 13px; font-weight: 500; color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-card-h span { font-size: 12px; font-weight: 400; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+
+.ch-acts-note { margin: -4px 0 12px; font-size: 12.5px; line-height: 1.5; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+.ch-acts-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.ch-mini {
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--line-1, rgba(255, 255, 255, 0.07));
+    background: var(--fill-1, rgba(255, 255, 255, 0.035));
+    color: var(--text-1, rgba(255, 255, 255, 0.9));
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s var(--ease-out);
+}
+
+.ch-mini:hover:not(:disabled) { background: var(--fill-2, rgba(255, 255, 255, 0.065)); border-color: var(--line-2, rgba(255, 255, 255, 0.13)); }
+.ch-mini:active:not(:disabled) { transform: scale(0.96); }
+.ch-mini:disabled { opacity: 0.5; cursor: default; }
+.ch-mini.on { border-color: var(--accent-dim, #6d5cd6); background: var(--ch-tint); }
+.ch-actval { display: flex; gap: 8px; margin-top: 10px; }
+.ch-actval .ch-input { flex: 1; padding: 9px 12px; }
+.ch-actval .ch-btn { padding: 9px 16px; }
+
+.ch-stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 0; overflow: hidden; }
+.ch-stat { display: flex; flex-direction: column; gap: 4px; padding: 13px 14px; }
+.ch-stat + .ch-stat { border-left: 1px solid var(--line-1, rgba(255, 255, 255, 0.07)); }
+.ch-stat b { font-size: 21px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-stat.good b { color: #4ade80; }
+.ch-stat.bad b { color: #f87171; }
+.ch-stat span { font-size: 11.5px; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+
+.ch-hist { display: flex; flex-wrap: wrap; gap: 6px; }
+.ch-hist i { width: 12px; height: 12px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); }
+.ch-hist i.ok { background: #4ade80; }
+.ch-hist i.no { background: #f87171; }
+.ch-hist i.mix { background: #f5a524; }
+.ch-hist i.sent { background: var(--accent, #8b7cf6); }
+.ch-hist i.now { outline: 1.5px solid var(--text-3, rgba(255, 255, 255, 0.38)); outline-offset: 2px; }
+
+.ch-roster,
+.ch-feed { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.16) transparent; }
+.ch-roster::-webkit-scrollbar,
+.ch-feed::-webkit-scrollbar { width: 3px; }
+.ch-roster::-webkit-scrollbar-thumb,
+.ch-feed::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 2px; }
+.ch-roster { display: flex; flex-direction: column; gap: 2px; max-height: 280px; margin: 0 -8px; padding: 0 8px; }
+.ch-bot { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 9px; font-size: 13px; color: var(--text-1, rgba(255, 255, 255, 0.9)); transition: background 0.15s; }
+.ch-bot:hover { background: var(--fill-1, rgba(255, 255, 255, 0.035)); }
+.ch-bdot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+.ch-bot.joining .ch-bdot { background: var(--accent-bright, #a78bfa); animation: uBreathe 1.2s ease-in-out infinite; }
+.ch-bot.dropped .ch-bdot,
+.ch-bot.stalled .ch-bdot { background: #f5a524; }
+.ch-bot.gone .ch-bdot,
+.ch-bot.kicked .ch-bdot { background: #6c6c7c; }
+.ch-bot.gone,
+.ch-bot.kicked { opacity: 0.55; }
+.ch-bname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-bmeta { flex: none; font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+
+.ch-bx {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-left: -4px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--text-3, rgba(255, 255, 255, 0.38));
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s, color 0.15s, background 0.15s;
+}
+
+.ch-bot:hover .ch-bx,
+.ch-bx:focus-visible { opacity: 1; }
+.ch-bx:hover { color: #ff7b7b; background: rgba(255, 92, 92, 0.12); }
+.ch-bx svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (hover: none) {
+    .ch-bx { opacity: 0.7; }
+}
+
+.ch-empty { padding: 4px 0; font-size: 12.5px; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+.ch-feed { display: flex; flex-direction: column; gap: 7px; max-height: 230px; }
+.ch-feed-row { display: flex; gap: 9px; font-size: 12px; line-height: 1.45; color: var(--text-2, rgba(255, 255, 255, 0.58)); }
+.ch-feed-row time { flex: none; font-variant-numeric: tabular-nums; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+.ch-feed-row span { min-width: 0; overflow-wrap: anywhere; }
+.ch-feed-row em { font-style: normal; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+.ch-feed-row.err span { color: #ff9d9d; }
+
+.ch-toast {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 28px;
+    z-index: 5;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    margin: 0 auto;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line-2, rgba(255, 255, 255, 0.13));
+    background: var(--pop, #131319);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    color: var(--text-1, rgba(255, 255, 255, 0.9));
+    font-size: 12.5px;
+    pointer-events: none;
+}
+
+.ch-toast.in { animation: uPopUp 0.25s var(--ease-out); }
+
+.ch-bpick {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+}
+
+button.ch-bpick { cursor: pointer; }
+button.ch-bpick:focus-visible { outline: 1.5px solid var(--accent-dim, #6d5cd6); outline-offset: 3px; border-radius: 6px; }
+.ch-bot.sel { background: var(--ch-tint); }
+
+.ch-be-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.ch-be-head b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 500; color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-be[data-s="dropped"] .ch-bdot { background: #f5a524; }
+.ch-be[data-s="gone"] .ch-bdot,
+.ch-be[data-s="kicked"] .ch-bdot { background: #6c6c7c; }
+.ch-be-x { opacity: 1; margin-left: 0; }
+.ch-be-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.ch-be-s { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line-1, rgba(255, 255, 255, 0.07)); background: rgba(0, 0, 0, 0.18); }
+.ch-be-s span { font-size: 11px; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+.ch-be-s b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+.ch-be-s.wide { grid-column: 1 / -1; }
+.ch-be-s.warn b { color: #f5a524; }
+.ch-be-msg { margin: 10px 0 0; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line-1, rgba(255, 255, 255, 0.07)); background: var(--fill-1, rgba(255, 255, 255, 0.035)); font-size: 12px; line-height: 1.45; color: var(--text-2, rgba(255, 255, 255, 0.58)); overflow-wrap: anywhere; }
+.ch-be-msg.ok { color: #4ade80; border-color: rgba(74, 222, 128, 0.28); background: rgba(74, 222, 128, 0.07); }
+.ch-be-msg.err { color: #ff9d9d; border-color: rgba(255, 92, 92, 0.28); background: rgba(255, 92, 92, 0.07); }
+.ch-be-sec { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line-1, rgba(255, 255, 255, 0.07)); }
+.ch-be-lab { font-size: 12px; color: var(--text-2, rgba(255, 255, 255, 0.58)); }
+.ch-be-row { display: flex; gap: 8px; margin: 0; }
+.ch-be-row .ch-input { flex: 1; min-width: 0; padding: 9px 12px; font-size: 13.5px; }
+.ch-be-row .ch-btn { padding: 9px 14px; }
+.ch-be-note { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--text-3, rgba(255, 255, 255, 0.38)); }
+.ch-be-up { align-self: flex-start; }
+.ch-be-ans { display: flex; flex-wrap: wrap; gap: 6px; }
+.ch-mini.sq { min-width: 38px; padding: 7px 0; text-align: center; font-variant-numeric: tabular-nums; }
+.ch-be-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line-1, rgba(255, 255, 255, 0.07)); }
+.ch-link { padding: 0; border: 0; background: none; color: var(--text-3, rgba(255, 255, 255, 0.38)); font: inherit; font-size: 12px; cursor: pointer; transition: color 0.15s; }
+.ch-link:hover { color: var(--text-1, rgba(255, 255, 255, 0.9)); }
+</style>
 <style id="ui-chromeos">
 
 :root,
@@ -5981,16 +6959,16 @@ body {
 .ai-model-popup { background-color: rgba(14, 12, 24, 0.98); }
 .cm-modal { background: rgba(3, 3, 7, 0.94); }
 
-.hw-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .ai-screen).open),
-.xm-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .ai-screen).open),
-.tg-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .ai-screen).open) {
+.hw-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen).open),
+.xm-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen).open),
+.tg-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen).open) {
     visibility: hidden;
     transition: visibility 0s linear 0.6s;
 }
 
-.hw-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .ai-screen).open) i,
-.xm-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .ai-screen).open) i,
-.tg-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .ai-screen).open) i {
+.hw-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen).open) i,
+.xm-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen).open) i,
+.tg-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen).open) i {
     animation-play-state: paused;
 }
 
@@ -6112,6 +7090,7 @@ body {
 .games-screen,
 .movies-screen,
 .effects-screen,
+.cheats-screen,
 .ai-screen { background: var(--surface); }
 
 .screen-header { border-bottom-color: var(--line-1); }
@@ -6452,7 +7431,7 @@ body {
     display: block;
 }
 
-div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .ai-screen, .game-player).open) > .hw-deco {
+div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .game-player).open) > .hw-deco {
     display: none;
 }
 
@@ -6632,6 +7611,7 @@ div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .
 .games-screen,
 .movies-screen,
 .effects-screen,
+.cheats-screen,
 .ai-screen {
     background: radial-gradient(ellipse 90% 40% at 50% 115%, rgba(255, 98, 0, 0.14), transparent 70%), #0c0710;
 }
@@ -6733,7 +7713,7 @@ div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .
     display: block;
 }
 
-div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .ai-screen, .game-player).open) > .xm-deco {
+div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .game-player).open) > .xm-deco {
     display: none;
 }
 
@@ -6893,6 +7873,7 @@ div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .
 .games-screen,
 .movies-screen,
 .effects-screen,
+.cheats-screen,
 .ai-screen {
     background: radial-gradient(ellipse 90% 40% at 50% 115%, rgba(70, 130, 255, 0.14), transparent 70%), #070d1c;
 }
@@ -7159,6 +8140,7 @@ div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .
 .games-screen,
 .movies-screen,
 .effects-screen,
+.cheats-screen,
 .ai-screen {
     background: radial-gradient(ellipse 90% 40% at 50% 115%, rgba(232, 120, 30, 0.13), transparent 70%), #0d0807;
 }
@@ -7293,6 +8275,7 @@ summary:focus-visible { outline-color: rgba(var(--t-b), 0.7); }
 .games-screen::after,
 .movies-screen::after,
 .effects-screen::after,
+.cheats-screen::after,
 .ai-screen::after,
 .settings-inner::after { background: var(--t-blob); }
 
@@ -7312,13 +8295,13 @@ summary:focus-visible { outline-color: rgba(var(--t-b), 0.7); }
 .game-player-loading { color: var(--t-loadtext, rgba(255, 255, 255, 0.4)); }
 </style>
 <style id="ui-tabs">
-#tabViews > :is(.games-screen, .movies-screen, .effects-screen, .ai-screen, .game-player, .mp) {
+#tabViews > :is(.games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .game-player, .mp) {
     position: absolute;
     inset: 0;
     transform: none;
 }
-#tabViews > :is(.games-screen, .movies-screen, .effects-screen, .ai-screen, .game-player) { transition: none; }
-#tabViews > :is(.games-screen, .movies-screen, .effects-screen, .ai-screen) { z-index: 2; }
+#tabViews > :is(.games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .game-player) { transition: none; }
+#tabViews > :is(.games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen) { z-index: 2; }
 #tabViews > .game-player { z-index: 3; }
 #tabViews > .mp { z-index: 5; }
 #tabViews > .mv-modal { position: absolute; z-index: 4; }
@@ -7420,6 +8403,10 @@ summary:focus-visible { outline-color: rgba(var(--t-b), 0.7); }
             script.src = getAsset('main.js');
             script.onload = function() {
                 script.remove();
+                dispatchEvent(new CustomEvent('OPM-UI', { detail: 'loaded' }));
+            };
+            script.onerror = function() {
+                dispatchEvent(new CustomEvent('OPM-UI', { detail: 'error' }));
             };
             document.head.appendChild(script);
         })()
