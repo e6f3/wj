@@ -159,14 +159,34 @@
             color: #fff;
         }
 
-        .tagline-notice {
-            max-width: min(440px, 90vw);
-            margin: 10px auto 0;
-            text-align: center;
+        .home-note {
+            order: 1;
+            max-width: min(460px, 100%);
+            margin: 20px 0 18px;
             font-family: 'Inter', sans-serif;
-            font-size: 13px;
-            line-height: 1.45;
-            opacity: 0.62;
+            font-size: 11.5px;
+            line-height: 1.5;
+            text-align: center;
+            text-wrap: balance;
+            color: rgba(255, 255, 255, 0.4);
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        @media (max-width: 600px) {
+            .home-note { order: 0; margin: 22px 0 0; }
+        }
+
+        .home-note a {
+            color: rgba(255, 255, 255, 0.62);
+            text-decoration: underline;
+            text-decoration-color: rgba(255, 255, 255, 0.2);
+            text-underline-offset: 3px;
+            transition: color 0.2s, text-decoration-color 0.2s;
+        }
+
+        .home-note a:hover {
+            color: #fff;
+            text-decoration-color: currentColor;
         }
 
         .search-wrap {
@@ -4458,6 +4478,7 @@
                     <div class="autocomplete" id="autocomplete"></div>
                 </div>
                 <div class="shortcuts" id="shortcuts"></div>
+                <p class="home-note">We're often targeted directly by blockers. <a href="https://discord.gg/opiumbest" target="_blank" rel="noopener noreferrer">Join the Discord</a> for new unblocked links.</p>
                 <dialog class="sc-dialog" id="scDialog" aria-labelledby="scTitle">
                     <form id="scForm" method="dialog" novalidate>
                         <h3 id="scTitle">Add shortcut</h3>
@@ -5311,6 +5332,7 @@
 
 .search-wrap { animation: uRise 0.9s 0.35s var(--ease-out) backwards; }
 .shortcuts { animation: uRise 0.9s 0.45s var(--ease-out) backwards; }
+.home-note { animation: uFade 1.2s 0.8s ease backwards; }
 .bottom-nav { animation: uFade 0.9s 0.6s ease backwards; }
 
 .search-bar {
